@@ -12,6 +12,7 @@ The TopFit repo has the .yml files for only two of the environments but it's sim
 | ------------- | ------------- |
 | deep_sequence  |vae_train.py <br> vae_inference.py |
 | protein_fitness_prediction | eunirep_embedding.py <br> eunirep_inference.py <br> unirep_evotune.py |
+| Topfit (no .yml in repo) | PST <br> TAPE <br> ESM <br> Ensemble Regression |
 
 
 
