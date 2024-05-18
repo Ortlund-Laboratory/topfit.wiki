@@ -17,7 +17,7 @@ The TopFit repo has the .yml files for only two of the environments but it's sim
 
 | Modules  | Dependencies |
 | ------------- | ------------- |
-| PST  |VMD <br> Jackal <br> HERMES (for Laplacians)|
+| PST  |VMD <br> Jackal <br> HERMES (optional to get Laplacians which is probably a good idea)|
 | TAPE | tensorflow=1.13.0 <br> disk space for models|
 | ESM | ESM-2 and Huggingface model |
 
