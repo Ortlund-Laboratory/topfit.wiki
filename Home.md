@@ -8,7 +8,8 @@ It's not always obvious how to structure a top to bottom processing flow and it 
 
 | Conda Environment  | Related Modules / Files |
 | ------------- | ------------- |
-| deep_sequence  |vae_train.py vas_inference.py |
+| deep_sequence  |vae_train.py 
+vae_inference.py |
 | Content Cell  | Content Cell  |
 
 
