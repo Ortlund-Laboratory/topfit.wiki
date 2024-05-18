@@ -1,4 +1,4 @@
-This details the efforts associated with running some of the modules in the TopFit package detailed [here](https://github.com/YuchiQiu/TopFit). The main paper is [here]("Persistent spectral theory-guided protein engineering" by Yuchi Qiu, and Guo-Wei Wei. Nature Computational Science.)
+This details the efforts associated with running some of the modules in the TopFit package detailed [here](https://github.com/YuchiQiu/TopFit). The [main paper]( is [here](https://www.nature.com/articles/s43588-022-00394-y)
 
 There are 3 environments to work with one of which requires the use of Theano which is an older Deep Learning module that has been superseded by more modern frameworks such as PyTorch. Oddly, the TopFit repo has the .yml files for only two of the environments. 
 
