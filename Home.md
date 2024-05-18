@@ -3,13 +3,16 @@ The GitHub summarizes the modules involved in processing data.
 
 Some of these are specific versions of various python modules whereas others are independent open source projects on GitHub such as ESM which are fully-featured projects with code and pre-built models which themselves require other modules or specific versions of support modules. 
 
-It's not always obvious how to structure a top to bottom processing flow and it is only through experimentation that things start to make sense. From what I can see there are three conda environments to work with one of which requires the use of Theano which is an older Deep Learning module that has been superseded by more modern frameworks such as PyTorch. The TopFit repo has the .yml files for only two of the environments but it's simple enough to create the third environment using the listed packages at least it appears so using the 12 or so modules listed at the top of the README.
+It's not always obvious how to structure a top to bottom processing flow and it is only through experimentation that things start to make sense. From what I can see there are three conda environments to work with one of which requires the use of Theano which is an older Deep Learning module that has been superseded by more modern frameworks such as PyTorch. More on this in a moment.
+
+The TopFit repo has the .yml files for only two of the environments but it's simple enough to create the third environment using the listed packages at least it appears so using the 12 or so modules listed at the top of the README.
 
 
 | Conda Environment  | Related Modules / Files |
 | ------------- | ------------- |
 | deep_sequence  |vae_train.py <br> vae_inference.py |
-| Content Cell  | Content Cell  |
+| protein_fitness_prediction | eunirep_embedding.py <br> eunirep_inference.py <br> unirep_evotune.py |
+
 
 
 
