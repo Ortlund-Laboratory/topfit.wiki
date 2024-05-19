@@ -32,7 +32,13 @@ Here are some additional modules which themselves are Github projects with their
 
 ## Theano vs PyTorch
 
-The **deep_sequence** environment uses Theano and python 2.7 owing to the fact that Theano is pretty old and it's generally agreed that things like tensorflow / Keras and PyTorch have superseded it. This environment is needed only for the VAE section but it's still an important one. I could create the environment on **enterprise1** but can't seem to get by the "pygpu / libgpuarray" error. I was able to get VAE working in an Amazon g4dn.xlarge instance with Ubuntu 20.04. I didn't have to do too much to get it to work with the 12.1 GPU drivers. They have test data
+The **deep_sequence** environment uses Theano and python 2.7 owing to the fact that Theano is pretty old and it's generally agreed that things like tensorflow / Keras and PyTorch have superseded it. This environment is needed only for the VAE section but it's still an important one. 
+
+I could create the environment on **enterprise1** but can't seem to get by the "pygpu / libgpuarray" error. 
+
+I was, however, able to get VAE working in an Amazon g4dn.xlarge instance with Ubuntu 20.04. I didn't have to do too much to get it to work with the 12.1 GPU drivers. I ran the test data they supplied but found that I needed to create and/or populate some folders within the TopFit repository. In particular I need to:
+
+1. Copy the alignments folder from DeepSequence over to the 
 
 
 ## VAE 
