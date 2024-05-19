@@ -32,21 +32,47 @@ Here are some additional modules which themselves are Github projects with their
 
 ## Theano vs PyTorch
 
-The **deep_sequence** environment uses Theano and python 2.7 owing to the fact that Theano is pretty old and it's generally agreed that things like tensorflow / Keras and PyTorch have superseded it. This environment is needed only for the VAE section but it's still an important one. 
+The **deep_sequence** environment uses Theano and python 2.7 owing to the fact that Theano is pretty old and it's generally agreed that things like tensorflow / Keras and PyTorch have superseded it. This environment is needed only for the VAE section. To this end, while I could create the environment on **enterprise1** I couldn't seem to get by the "pygpu / libgpuarray" error which made it ineffective for using the GPU. I tried a large number of things to get it to work in **enterprise1** but finally abandoned it. 
 
-I could create the environment on **enterprise1** but can't seem to get by the "pygpu / libgpuarray" error. 
+I was, however, able to get the VAE working on an Amazon g4dn.xlarge instance with Ubuntu 20.04. I didn't have to do too much to get it to work with the 12.1 GPU drivers. Note that there are still error messages about theano not being able to find the right cudnn library but it still allocates the GPU.
 
 ## VAE
 
-I was, however, able to get VAE working in an Amazon g4dn.xlarge instance with Ubuntu 20.04. I didn't have to do too much to get it to work with the 12.1 GPU drivers. I ran the test data they supplied but found that I needed to create and/or populate some folders within the TopFit repository. In particular I need to do the following:
+So I was able to run some test cases with the **vae_train.py and **vae_inference.py** scripts. But it was not a turn-key experience. They had some test data they supplied but found that I needed to create and/or populate some folders within the TopFit repository. In particular I need to do the following:
 
 ### Creating folders
 
+* Downloaded the DeepSequence and TopFit folders in a common folder. This isn't necessarily a requirement but it made it easier for me to manage. 
+
 * Copy the alignments folder from DeepSequence over to the TopFit repo. Or, there is also a [download script](https://github.com/debbiemarkslab/DeepSequence/blob/master/examples/download_alignments.sh) in the DeepSequence repo folder that will download the alignments.
 
-* I also had to create the "logs" folder within TopFit. 
+* I also had to create the **logs** folder within TopFit. 
 
-* I also had to create a “params” folder inside the ~/mount/DeepSequence folder. 
+* I also had to create a **params** folder inside the ~/mount/DeepSequence folder. 
 
-* There is also a script in TopFit/src/vae_inference.py which, at the top, has instructions on modifying the DeepSequence/DeepSequence/helper.py script.
+* There is also a script in **TopFit/src/vae_inference.py** which, at the top, has instructions on modifying the **DeepSequence/DeepSequence/helper.py** script.
 
+* In TopFit/src/vae_train.py change the following variable to reflect your environment
+
+```
+WORKING_DIR="/mnt/ufs18/home-015/qiuyuchi/PST_benchmark/DeepSequence/
+WORKING_DIR=/home/ubuntu/REPOS/DeepSequence
+```
+
+* If you get an import error about vae_train.py not finding DeepSequence then adjust the PYTHONPATH
+
+```
+export PYTOHNPATH=/home/ubuntu/REPOS/DeepSequence:$PYYHONPATH
+```
+
+To actually run and example involves the following:
+
+```
+seed=1
+uniprot=YAP1_HUMAN_1_b0.5
+
+cd ~/REPOS/TopFit
+THEANO_FLAGS='floatX=float32,device=cuda' python src/vae_train.py alignments/"$uniprot".a2m "$uniprot"_seed$seed $seed
+```
+
+Now, this should issue output for 300,000 iterations which will take quite some time to run. So you can edit **vae_train.py** to reduce that number to say 3,000.
