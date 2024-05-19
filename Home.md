@@ -3,8 +3,15 @@ The GitHub summarizes the modules involved in processing data.
 
 Some of these are specific versions of various python modules whereas others are independent open source projects on GitHub such as ESM which are fully-featured projects with code and pre-built models which themselves require other modules or specific versions of support modules. 
 
-## Conda Environments 
-It's not always obvious how to structure a top to bottom processing flow and it is only through experimentation that things start to make sense. From what I can see there are three conda environments to work with one of which requires the use of Theano which is an older Deep Learning module that has been superseded by more modern frameworks such as PyTorch. More on this in a moment.
+## Work Flow
+
+There is a suggested flow listed at the bottom of the README which provides **general** instructions on how to start with a PDB file. I say general because in running just the VAE programs I had to experiment to see where the programs expected the input to be as well as where any output would go. 
+
+For example, the TopFit repo expects to have access to the DeepSequence repo structure. There are env variables in **vae_training.py** and it's possible more experimentation might yield a cleaner folder structure. Let's just say that it's something to keep in mind. 
+
+## Conda Environments
+
+From what I can see there are three conda environments to work with one of which requires the use of Theano which is an older Deep Learning module that has been superseded by more modern frameworks such as PyTorch. More on this in a moment.
 
 The TopFit repo has the .yml files for only two of the environments but it's simple enough to create the third environment using the listed packages at least it appears so using the 12 or so modules listed at the top of the README.
 
@@ -15,15 +22,19 @@ The TopFit repo has the .yml files for only two of the environments but it's sim
 | protein_fitness_prediction | eunirep_embedding.py <br> eunirep_inference.py <br> unirep_evotune.py |
 | Topfit (no .yml in repo) | PST <br> TAPE <br> ESM <br> Ensemble Regression |
 
+Here are some additional modules which themselves are Github projects with their own requirements both in terms of python packages and disk space associated with pre-trained weights and models.
+
 | Modules  | Dependencies |
 | ------------- | ------------- |
 | PST  |VMD <br> Jackal <br> HERMES (optional to get Laplacians which is probably a good idea)|
 | TAPE | tensorflow=1.13.0 <br> disk space for models|
 | ESM | ESM-2 and Huggingface model |
 
+## Theano vs PyTorch
+
+The **deep_sequence** environment uses Theano and python 2.7 owing to the fact that Theano is pretty old and it's generally agreed that things like tensorflow / Keras and PyTorch have superseded it. This environment is needed only for the VAE section but it's still an important one. I could create the environment on **enterprise1** but can't seem to get by the "pygpu / libgpuarray" error. I was able to get VAE working in an Amazon g4dn.xlarge instance with Ubuntu 20.04. I didn't have to do too much to get it to work with the 12.1 GPU drivers. They have test data
 
 
 ## VAE 
 
-I started with the DeepSequence VAE because it was the Theano.
-
+Put examples here
