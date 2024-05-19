@@ -42,7 +42,8 @@ So I was able to run some test cases with the **vae_train.py and **vae_inference
 
 ### Creating folders
 
-* Downloaded the DeepSequence and TopFit folders in a common folder. This isn't necessarily a requirement but it made it easier for me to manage. 
+* Downloaded the DeepSequence and TopFit folders in a common folder such as /home/ubuntu/REPOS 
+This isn't necessarily a requirement but it made it easier for me to manage. 
 
 * Copy the alignments folder from DeepSequence over to the TopFit repo. Or, there is also a [download script](https://github.com/debbiemarkslab/DeepSequence/blob/master/examples/download_alignments.sh) in the DeepSequence repo folder that will download the alignments.
 
@@ -56,6 +57,9 @@ So I was able to run some test cases with the **vae_train.py and **vae_inference
 
 ```
 WORKING_DIR="/mnt/ufs18/home-015/qiuyuchi/PST_benchmark/DeepSequence/
+
+to 
+
 WORKING_DIR=/home/ubuntu/REPOS/DeepSequence
 ```
 
