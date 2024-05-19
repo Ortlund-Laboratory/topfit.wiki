@@ -69,7 +69,7 @@ WORKING_DIR=/home/ubuntu/REPOS/DeepSequence
 export PYTOHNPATH=/home/ubuntu/REPOS/DeepSequence:$PYYHONPATH
 ```
 
-To actually run and example involves the following:
+To actually run an example involves the following:
 
 ```
 seed=1
