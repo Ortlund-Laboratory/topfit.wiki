@@ -36,11 +36,17 @@ The **deep_sequence** environment uses Theano and python 2.7 owing to the fact t
 
 I could create the environment on **enterprise1** but can't seem to get by the "pygpu / libgpuarray" error. 
 
-I was, however, able to get VAE working in an Amazon g4dn.xlarge instance with Ubuntu 20.04. I didn't have to do too much to get it to work with the 12.1 GPU drivers. I ran the test data they supplied but found that I needed to create and/or populate some folders within the TopFit repository. In particular I need to:
+## VAE
 
-1. Copy the alignments folder from DeepSequence over to the 
+I was, however, able to get VAE working in an Amazon g4dn.xlarge instance with Ubuntu 20.04. I didn't have to do too much to get it to work with the 12.1 GPU drivers. I ran the test data they supplied but found that I needed to create and/or populate some folders within the TopFit repository. In particular I need to do the following:
 
+### Creating folders
 
-## VAE 
+* Copy the alignments folder from DeepSequence over to the TopFit repo. Or, there is also a [download script](https://github.com/debbiemarkslab/DeepSequence/blob/master/examples/download_alignments.sh) in the DeepSequence repo folder that will download the alignments.
 
-Put examples here
+* I also had to create the "logs" folder within TopFit. 
+
+* I also had to create a “params” folder inside the ~/mount/DeepSequence folder. 
+
+* There is also a script in TopFit/src/vae_inference.py which, at the top, has instructions on modifying the DeepSequence/DeepSequence/helper.py script.
+
