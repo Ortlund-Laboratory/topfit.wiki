@@ -66,7 +66,7 @@ WORKING_DIR=/home/ubuntu/REPOS/DeepSequence
 * If you get an import error about vae_train.py not finding DeepSequence then adjust the PYTHONPATH
 
 ```
-export PYTOHNPATH=/home/ubuntu/REPOS/DeepSequence:$PYYHONPATH
+export PYTOHNPATH=/home/ubuntu/REPOS/DeepSequence:$PYTHONPATH
 ```
 
 To actually run an example involves the following:
