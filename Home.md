@@ -141,7 +141,6 @@ PST done
 
 If this is successful then you will need to run the following:
 
-
 ```
 dataset=YAP1_HUMAN_Fields2012-singles-linear
 python src/merge_PST.py $dataset
