@@ -137,6 +137,29 @@ python src/merge_elbo.py $dataset
 
 This will create a combined file called **elbo.npy**
 
+
+### Getting Results
+
+So you now need to run the ensemble regression which uses the above files. I chose to do a the 5 fold cross validation script:
+
+
+```
+#!/bin/bash
+
+seed=1
+dataset=YAP1_HUMAN_Fields2012-singles-linear
+encoder=vae+PST
+n_train=-1
+reg_para=Inputs/RegressorPara_Ridge.csv
+
+for seed in {1..5}
+do
+#python src/evaluate_singleprocess.py $dataset $encoder --seed $seed --n_train $n_train --reg_para $reg_para
+    python src/evaluate_cv5.py $dataset $encoder --seed $seed --n_train $n_train --reg_para $reg_para
+done
+
+```
+
 ## PST Embedding
 
 So the process of embedding using PST is described in the Github for TopFit. This example uses YAP1_HUMAN which is what is being used to illustrate a number of functions in TopFit. So I ran into various problems but got it to work. Here are some things to keep in mind. These variables have to be set.
