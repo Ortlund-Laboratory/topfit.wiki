@@ -98,8 +98,44 @@ done
 
 Training with different seed values means that the initial weights of the model and potentially the data shuffling are different for each run. This results in different models that can capture various aspects of the data.
 
-After generating predictions from multiple models (each trained with a different seed), these predictions are averaged (or combined using another method) to produce the final output. This ensemble method often results in better generalization performance compared to a single model.
+After generating predictions from multiple models (each trained with a different seed), these predictions are averaged (or combined using another method) to produce the final output. This ensemble method often results in better generalization performance compared to a single model. To this end there is another script I wrote to implement the TopFit **vae_inference.py** file.
 
+```
+#!/bin/bash
+
+uniprot=YAP1_HUMAN_1_b0.5
+dataset=YAP1_HUMAN_Fields2012-singles-linear
+
+for seed in {1..5}
+do
+   THEANO_FLAGS='floatX=float32,device=cuda' python src/vae_inference.py $uniprot data/"$dataset"/seqs.fasta data/"$dataset"/wt.fasta inference/
+"$dataset"/ --seed $seed
+
+done
+```
+
+This will generate output in the TopFit folder
+
+```
+TopFit/inference/YAP1_HUMAN_Fields2012-singles-linear
+```
+
+```
+-rw-rw-r-- 1 ubuntu ubuntu 8260 Jun 12 22:41 elbo_seed5.npy
+-rw-rw-r-- 1 ubuntu ubuntu 8266 Jun 12 22:38 elbo_seed4.npy
+-rw-rw-r-- 1 ubuntu ubuntu 8259 Jun 12 22:35 elbo_seed3.npy
+-rw-rw-r-- 1 ubuntu ubuntu 8260 Jun 12 22:32 elbo_seed2.npy
+-rw-rw-r-- 1 ubuntu ubuntu 8262 Jun 12 22:29 elbo_seed1.npy
+-rw-rw-r-- 1 ubuntu ubuntu 8262 Jun  4 18:02 elbo.npy
+```
+
+So next we have to merge these
+
+```
+python src/merge_elbo.py $dataset
+```
+
+This will create a combined file called **elbo.npy**
 
 ## PST Embedding
 
