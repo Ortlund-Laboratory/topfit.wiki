@@ -38,7 +38,7 @@ I was, however, able to get the VAE working on an Amazon g4dn.xlarge instance wi
 
 ## VAE
 
-So I was able to run some test cases with the **vae_train.py and **vae_inference.py** scripts. But it was not a turn-key experience. They had some test data they supplied but found that I needed to create and/or populate some folders within the TopFit repository. In particular I need to do the following:
+So I was able to run some test cases with the **vae_train.py** and **vae_inference.py** scripts. But it was not a turn-key experience. They had some test data they supplied but found that I needed to create and/or populate some folders within the TopFit repository. In particular I need to do the following:
 
 ### Creating folders
 
@@ -69,7 +69,7 @@ WORKING_DIR=/home/ubuntu/REPOS/DeepSequence
 export PYTOHNPATH=/home/ubuntu/REPOS/DeepSequence:$PYTHONPATH
 ```
 
-To actually run an example involves the following:
+To actually run an example involves the following. Make sure you have activate the DeepSequence environment which uses theano and Python version 2.7.
 
 ```
 seed=1
