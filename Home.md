@@ -140,7 +140,7 @@ This will create a combined file called **elbo.npy**
 
 ### Getting Results
 
-So you now need to run the ensemble regression which uses the above files. I chose to do a the 5 fold cross validation script:
+So you now need to run the ensemble regression which uses the above files. I chose to do a 5 fold cross validation script:
 
 
 ```
@@ -159,6 +159,20 @@ do
 done
 
 ```
+
+Next up we the results in "results_cv/YAP1_HUMAN_Fields2012-singles-linear/" Note you have to create the "results_cv/YAP1_HUMAN_Fields2012-singles-linear" folder. It won't do it for you. Therein you will see files like the following:
+
+
+```
+-rw-rw-r-- 1 ubuntu ubuntu 10529 Jun 12 23:06 results_vae+PST_n_seed1_cv0.npz
+-rw-rw-r-- 1 ubuntu ubuntu 10530 Jun 12 23:11 results_vae+PST_n_seed2_cv0.npz
+-rw-rw-r-- 1 ubuntu ubuntu 10530 Jun 12 23:12 results_vae+PST_n_seed3_cv0.npz
+-rw-rw-r-- 1 ubuntu ubuntu 10530 Jun 12 23:12 results_vae+PST_n_seed4_cv0.npz
+-rw-rw-r-- 1 ubuntu ubuntu 10529 Jun 12 23:12 results_vae+PST_n_seed5_cv0.npz
+```
+
+Let's get a single results file.
+
 
 ## PST Embedding
 
