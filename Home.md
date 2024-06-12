@@ -80,3 +80,69 @@ THEANO_FLAGS='floatX=float32,device=cuda' python src/vae_train.py alignments/"$u
 ```
 
 Now, this should issue output for 300,000 iterations which will take quite some time to run. So you can edit **vae_train.py** to reduce that number to say 3,000.
+
+## PST Embedding
+
+So the process of embedding using PST is described in the Github for TopFit. This example uses YAP1_HUMAN which is what is being used to illustrate a number of functions in TopFit. So I ran into various problems but got it to work. Here are some things to keep in mind. These variables have to be set.
+
+```
+export JACKALDIR=/home/ubuntu/jackal_64bit/bin/jackal.dir
+export PATH=$PATH:/home/ubuntu/jackal_64bit/bin
+```
+
+### Editing file_path.py
+
+So file_path.py lets you specify where things are but it also seems like the environment variables might override that (or vice versa). Can't be sure. So here is what I put into this file:
+
+```
+def software_path():
+    vmd_path = '/usr/local/bin/'
+    jackal_path = '/home/ubuntu/jackal_64bit/bin/'
+    HERMES_path='/mnt/ufs18/home-015/qiuyuchi/software/HERMES/build/'
+
+    path={'vmd_path':vmd_path,'jackal_path':jackal_path,'HERMES_path':HERMES_path}
+    return path
+```
+
+## Generating files 
+
+So according to the examples (the version I got to work) this will generate a series of output folders corresponding to **a** and **b** variables.
+
+```
+dataset=YAP1_HUMAN_Fields2012-singles-linear 
+a=0 
+b=319
+python3 src/PST_embedding.py $dataset $a $b
+```
+
+You will see things like this:
+
+
+```
+0
+running on >>>>>>>>>YAP1_HUMAN/LA173F/
+4rex
+PH0 done
+PH0 done
+PH12 done
+PH12 done
+PST done
+PST done
+1
+running on >>>>>>>>>YAP1_HUMAN/LA173H/
+4rex
+PH0 done
+PH0 done
+PH12 done
+PH12 done
+PST done
+PST done
+```
+
+If this is successful then you will need to run the following:
+
+
+```
+dataset=YAP1_HUMAN_Fields2012-singles-linear
+python src/merge_PST.py $dataset
+```
