@@ -81,6 +81,26 @@ THEANO_FLAGS='floatX=float32,device=cuda' python src/vae_train.py alignments/"$u
 
 Now, this should issue output for 300,000 iterations which will take quite some time to run. So you can edit **vae_train.py** to reduce that number to say 3,000.
 
+### Creating multiple files for Training
+
+So the above will generate just one file when it's best practice to generate several to average out performance. This is what the **seed** argument is for. This will generate 5 output files. This takes about 15 minutes.
+
+```
+#!/bin/bash
+
+uniprot=YAP1_HUMAN_1_b0.5
+for seed in {1..5}
+do
+    THEANO_FLAGS='floatX=float32,device=cuda' python src/vae_train.py alignments/"$uniprot".a2m "$uniprot"_seed$seed $seed
+done
+
+```
+
+Training with different seed values means that the initial weights of the model and potentially the data shuffling are different for each run. This results in different models that can capture various aspects of the data.
+
+After generating predictions from multiple models (each trained with a different seed), these predictions are averaged (or combined using another method) to produce the final output. This ensemble method often results in better generalization performance compared to a single model.
+
+
 ## PST Embedding
 
 So the process of embedding using PST is described in the Github for TopFit. This example uses YAP1_HUMAN which is what is being used to illustrate a number of functions in TopFit. So I ran into various problems but got it to work. Here are some things to keep in mind. These variables have to be set.
